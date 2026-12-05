@@ -1,0 +1,59 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "KhakiHorizonBr/green-lantern-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Sua ISO de Green Lantern: Rise of the Manhunters para Xbox 360",
+      "help": "Escolha uma ISO compatível e sem criptografia. A ISO não é incluída no pacote.",
+      "role": "game",
+      "formats": [{"type": "file", "extensions": ["iso"]}],
+      "check": {"ids": ["575207E9"]},
+      "extract": "xdvdfs",
+      "into": "game"
+    }
+  ],
+  "start": {
+    "program": ["green_lantern_next.exe"],
+    "args": [
+      "--game_data_root={install}/game",
+      "--user_data_root={data}"
+    ]
+  },
+  "saves": ["{data}"],
+  "folders": {
+    "saves": [{"path": "{data}"}],
+    "logs": [{"path": "{install}/logs"}]
+  },
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Resolução",
+      "help": "A resolução maior deixa a imagem mais nítida e exige mais da placa de vídeo.",
+      "in": "args",
+      "choices": [
+        {"label": "Padrão do jogo", "args": []},
+        {"label": "720p", "args": ["--resolution=720p"]},
+        {"label": "1080p", "args": ["--resolution=1080p"]},
+        {"label": "1440p", "args": ["--resolution=1440p"]},
+        {"label": "4K", "args": ["--resolution=4k"]}
+      ]
+    },
+    {
+      "id": "window_mode",
+      "label": "Modo de exibição",
+      "in": "args",
+      "choices": [
+        {"label": "Padrão do jogo", "args": []},
+        {"label": "Tela cheia", "args": ["--fullscreen=true", "--fullscreen_exclusive=false"]},
+        {"label": "Tela cheia exclusiva", "args": ["--fullscreen=true", "--fullscreen_exclusive=true"]},
+        {"label": "Janela", "args": ["--fullscreen=false"]}
+      ]
+    }
+  ],
+  "actions": [
+    {"id": "open_saves", "label": "Abrir pasta de saves", "open": "saves"},
+    {"id": "open_logs", "label": "Abrir pasta de logs", "open": "logs"}
+  ]
+}
